@@ -1,17 +1,17 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const morgan = require('morgan');
 
 const shipmentsRouter = require('./routes/shipments');
+const requestLogger = require('./middleware/requestLogger');
 const errorHandler = require('./middleware/errorHandler');
 const notFound = require('./middleware/notFound');
 
 const app = express();
 
 app.use(cors());
+app.use(requestLogger);
 app.use(express.json());
-app.use(morgan('dev'));
 
 // Health endpoint used by run.sh
 app.get('/health', (req, res) => {

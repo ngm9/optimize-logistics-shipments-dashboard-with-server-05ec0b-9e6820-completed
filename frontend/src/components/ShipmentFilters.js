@@ -1,8 +1,10 @@
 import React from 'react';
 
-function ShipmentFilters({ status, onStatusChange }) {
+const PAGE_SIZE_OPTIONS = [50, 100, 500, 1000];
+
+function ShipmentFilters({ status, limit, onStatusChange, onLimitChange }) {
   return (
-    <div style={{ marginBottom: '1rem' }}>
+    <div style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
       <label>
         Status:
         <select
@@ -15,6 +17,21 @@ function ShipmentFilters({ status, onStatusChange }) {
           <option value="in_transit">In Transit</option>
           <option value="delivered">Delivered</option>
           <option value="cancelled">Cancelled</option>
+        </select>
+      </label>
+
+      <label>
+        Per page:
+        <select
+          value={limit}
+          onChange={(e) => onLimitChange(Number(e.target.value))}
+          style={{ marginLeft: '0.5rem' }}
+        >
+          {PAGE_SIZE_OPTIONS.map((size) => (
+            <option key={size} value={size}>
+              {size}
+            </option>
+          ))}
         </select>
       </label>
     </div>

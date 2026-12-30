@@ -20,8 +20,10 @@ const shipmentSchema = new Schema(
   }
 );
 
-// Existing index focused on trackingNumber for lookups.
-// Listing and filtering performance can be further optimized.
+// Compound index for status-filtered listing sorted by updatedAt desc,
+// plus single-field index for unfiltered listing sorted by updatedAt desc.
 shipmentSchema.index({ trackingNumber: 1 });
+shipmentSchema.index({ status: 1, updatedAt: -1 });
+shipmentSchema.index({ updatedAt: -1 });
 
 module.exports = mongoose.model('Shipment', shipmentSchema);
